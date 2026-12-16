@@ -12,9 +12,12 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import OrbScene from "@/components/OrbScene";
+import ProjectGallery from "@/components/ProjectGallery";
+import AmbientFX from "@/components/AmbientFX";
 export default function Home() {
   return (
     <div className="personal-site">
+      <AmbientFX />
       <Header />
       <main>
         <section className="personal-hero">
@@ -36,7 +39,7 @@ export default function Home() {
               اشتراک می‌ذارم.
             </p>
             <div className="hero-actions">
-              <Link href="#projects" className="lime-button">
+              <Link href="/projects" className="lime-button">
                 کشف نمونه‌کارها <ArrowUpLeft size={20} />
               </Link>
               <Link href="/programming" className="quiet-button">
@@ -108,80 +111,9 @@ export default function Home() {
                 ایده‌ها، در عمل<span className="lime">.</span>
               </h2>
             </div>
-            <span className="muted">ساخته‌های من، قدم‌به‌قدم</span>
+            <span className="muted">پروژه‌های واقعی؛ مستقیم از دنیای من</span>
           </div>
-          <div className="project-grid">
-            <Link href="/about" className="project-card">
-              <div className="project-art portfolio-art">
-                <div className="mini-window">
-                  <div className="window-dots">● ● ●</div>
-                  <div className="mini-content">
-                    <span>
-                      ALI.
-                      <br />
-                      <em>CREATE.</em>
-                    </span>
-                    <div className="mini-orb" />
-                  </div>
-                  <div className="mini-bars">
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                </div>
-                <span className="project-number">01</span>
-              </div>
-              <div className="project-info">
-                <div>
-                  <small>PERSONAL WEBSITE · طراحی و توسعه وب</small>
-                  <h3>جهان شخصی من</h3>
-                  <p>معرفی، مهارت‌ها و تجربه‌های من در یک فضای تعاملی.</p>
-                </div>
-                <span className="circle-arrow">
-                  <MoveUpLeft />
-                </span>
-              </div>
-              <div className="project-tags">
-                <span>Next.js</span>
-                <span>TypeScript</span>
-                <span>CSS 3D</span>
-              </div>
-            </Link>
-            <Link href="/programming" className="project-card">
-              <div className="project-art code-art">
-                <div className="code-window" dir="ltr">
-                  <div className="window-dots">
-                    ● ● ● <span>learning.py</span>
-                  </div>
-                  <pre>
-                    <span className="purple">def</span>{" "}
-                    <span className="lime">build_future</span>():{"\n"}{" "}
-                    curiosity = <span className="orange">True</span>
-                    {"\n"} <span className="purple">while</span> curiosity:
-                    {"\n"} learn(){"\n"} create(){"\n"}{" "}
-                    <span className="lime">grow()</span>
-                  </pre>
-                  <div className="terminal-line">❯ یک قدم جلوتر از دیروز_</div>
-                </div>
-                <span className="project-number">02</span>
-              </div>
-              <div className="project-info">
-                <div>
-                  <small>CODING ARCHIVE · تمرین و یادگیری</small>
-                  <h3>آزمایشگاه کدنویسی</h3>
-                  <p>آرشیو تکالیف درسی، صورت مسئله‌ها و کدهای من.</p>
-                </div>
-                <span className="circle-arrow">
-                  <MoveUpLeft />
-                </span>
-              </div>
-              <div className="project-tags">
-                <span>Programming</span>
-                <span>Problem Solving</span>
-                <span>Supabase</span>
-              </div>
-            </Link>
-          </div>
+          <ProjectGallery featured />
         </section>
         <section id="skills" className="personal-section">
           <div className="section-heading">
@@ -214,7 +146,7 @@ export default function Home() {
           </div>
         </section>
         <section className="personal-section goals-section">
-          <div className="section-kicker">04 / WHAT'S NEXT</div>
+          <div className="section-kicker">04 / WHAT’S NEXT</div>
           <Sparkles className="goals-spark" size={48} />
           <h2>
             پروژه‌های بزرگ،
@@ -231,7 +163,7 @@ export default function Home() {
         </section>
         <section id="contact" className="personal-section contact-section">
           <div>
-            <div className="section-kicker">LET'S CONNECT</div>
+            <div className="section-kicker">LET’S CONNECT</div>
             <h2>
               ایده‌ها ارزش
               <br />

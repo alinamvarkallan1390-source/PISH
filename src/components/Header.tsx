@@ -5,9 +5,9 @@ import { Menu, X, ArrowUpLeft } from "lucide-react";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const links = [
-    ["/#about", "درباره من"],
-    ["/#projects", "نمونه‌کارها"],
-    ["/#skills", "مهارت‌ها"],
+    ["/about", "درباره من"],
+    ["/projects", "نمونه‌کارها"],
+    ["/skills", "مهارت‌ها"],
     ["/programming", "تمرین‌ها"],
   ];
   return (
@@ -28,7 +28,7 @@ export default function Header() {
           </Link>
         ))}
       </nav>
-      <Link className="header-contact" href="/#contact">
+      <Link className="header-contact" href="/contact">
         بیا در ارتباط باشیم <ArrowUpLeft size={16} />
       </Link>
       <button
