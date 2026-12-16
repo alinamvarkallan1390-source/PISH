@@ -1,10 +1,5 @@
 import { Pool, type QueryResultRow } from "pg";
-import {
-  Difficulty,
-  Exercise,
-  SAMPLE_EXERCISES,
-  toSlug,
-} from "./exercises";
+import { Difficulty, Exercise, SAMPLE_EXERCISES, toSlug } from "./exercises";
 
 const globalForExercises = globalThis as typeof globalThis & {
   __parstechExercisesPools?: Map<string, Pool>;
@@ -42,9 +37,10 @@ function getPool(url: string): Pool {
     max: 3,
     connectionTimeoutMillis: 8000,
     idleTimeoutMillis: 10000,
-    ssl: url.includes("supabase.co") || url.includes("supabase.com")
-      ? { rejectUnauthorized: false }
-      : undefined,
+    ssl:
+      url.includes("supabase.co") || url.includes("supabase.com")
+        ? { rejectUnauthorized: false }
+        : undefined,
   });
   // جلوگیری از خطای unhandled روی pool در حالت بیکار
   pool.on("error", () => {});
@@ -93,7 +89,9 @@ function mapRow(row: Row): Exercise {
     title: row.title,
     course: row.course,
     language: row.language,
-    difficulty: (["beginner", "intermediate", "advanced"].includes(row.difficulty)
+    difficulty: (["beginner", "intermediate", "advanced"].includes(
+      row.difficulty,
+    )
       ? row.difficulty
       : "beginner") as Difficulty,
     description: row.description,
@@ -135,7 +133,7 @@ export async function getExerciseBySlug(
 
   try {
     const result = await runQuery<Row>(
-      "SELECT * FROM programming_assignments WHERE slug = $1 LIMIT 1",
+      "SELECT * FROM programming_assignments WHERE slug = $1 AND is_published = true LIMIT 1",
       [slug],
     );
     if (result.rows.length > 0) return mapRow(result.rows[0]);

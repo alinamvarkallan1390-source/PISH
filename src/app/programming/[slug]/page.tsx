@@ -11,6 +11,8 @@ import {
   isOverdue,
 } from "@/lib/exercises";
 import CodeBlock from "./CodeBlock";
+import AnswerPreview from "./AnswerPreview";
+import { safeExerciseUrl } from "@/lib/exercise-preview";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +48,7 @@ export default async function ExercisePage({
   if (!exercise) notFound();
 
   const overdue = isOverdue(exercise.deadline);
+  const answerUrl = safeExerciseUrl(exercise.link);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -59,7 +62,7 @@ export default async function ExercisePage({
             </Link>
             <span>/</span>
             <Link href="/programming" className="hover:text-blue-600">
-              تمرین‌های برنامه‌نویسی
+              تمرین‌ها و پاسخ‌های من
             </Link>
             <span>/</span>
             <span className="text-gray-600">{exercise.title}</span>
@@ -117,7 +120,7 @@ export default async function ExercisePage({
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <article className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-          <h2 className="font-bold text-gray-900 mb-3">توضیح تمرین</h2>
+          <h2 className="font-bold text-gray-900 mb-3">صورت مسئلهٔ استاد</h2>
           <p className="text-sm text-gray-700 leading-8 whitespace-pre-line">
             {exercise.description}
           </p>
@@ -125,7 +128,7 @@ export default async function ExercisePage({
 
         {exercise.instructions && (
           <article className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-            <h2 className="font-bold text-gray-900 mb-3">شرایط و نکات تحویل</h2>
+            <h2 className="font-bold text-gray-900 mb-3">توضیح راه‌حل من</h2>
             <p className="text-sm text-gray-700 leading-8 whitespace-pre-line">
               {exercise.instructions}
             </p>
@@ -135,9 +138,7 @@ export default async function ExercisePage({
         {exercise.code && (
           <article className="space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h2 className="font-bold text-gray-900">
-                نمونه کد / اسکلت تمرین
-              </h2>
+              <h2 className="font-bold text-gray-900">کد پاسخ من</h2>
               <span className="text-[11px] text-gray-400">
                 کد فقط نمایش داده می‌شود و روی سرور اجرا نمی‌شود.
               </span>
@@ -146,23 +147,29 @@ export default async function ExercisePage({
           </article>
         )}
 
-        {exercise.link && (
+        <AnswerPreview
+          code={exercise.code}
+          language={exercise.language}
+          link={answerUrl}
+        />
+
+        {answerUrl && (
           <article className="bg-blue-50 border border-blue-100 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="font-bold text-blue-900 mb-1">
-                فایل یا منبع تمرین
+                خروجی یا فایل پاسخ من
               </h2>
               <p className="text-xs text-blue-700">
-                برای دریافت صورت تمرین یا فایل ضمیمه روی دکمهٔ روبه‌رو بزنید.
+                نسخهٔ منتشرشده یا فایل پاسخ این تکلیف را از این لینک ببینید.
               </p>
             </div>
             <a
-              href={exercise.link}
+              href={answerUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
             >
-              بازکردن منبع ↵
+              مشاهدهٔ پاسخ ↗
             </a>
           </article>
         )}

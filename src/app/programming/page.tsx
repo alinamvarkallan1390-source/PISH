@@ -9,13 +9,12 @@ import ExercisesExplorer from "./ExercisesExplorer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "تمرین‌های برنامه‌نویسی | علی نامور کلان",
+  title: "تمرین‌ها و پاسخ‌های من | علی نامور کلان",
   description:
-    "تمرین‌ها و تکالیف درسی برنامه‌نویسی، همراه با توضیحات، مهلت تحویل و نمونه کد.",
+    "پاسخ‌های علی نامور کلان به تکالیف استاد؛ همراه با صورت مسئله، راه‌حل، کد و پیش‌نمایش خروجی.",
   openGraph: {
-    title: "تمرین‌های برنامه‌نویسی | علی نامور کلان",
-    description:
-      "تکالیف و تمرین‌های درسی برنامه‌نویسی با توضیحات و مهلت تحویل.",
+    title: "تمرین‌ها و پاسخ‌های من | علی نامور کلان",
+    description: "دفتر تمرین یک دانش‌آموز؛ پاسخ تکالیف استاد با کد و خروجی.",
     locale: "fa_IR",
     type: "website",
   },
@@ -45,15 +44,16 @@ export default async function ProgrammingPage() {
               خانه
             </Link>
             <span>/</span>
-            <span className="text-white">تمرین‌های برنامه‌نویسی</span>
+            <span className="text-white">تمرین‌ها و پاسخ‌های من</span>
           </nav>
 
           <h1 className="text-3xl md:text-4xl font-extrabold mb-3">
-            تمرین‌های برنامه‌نویسی
+            تمرین‌ها و پاسخ‌های من
           </h1>
           <p className="text-blue-100 max-w-2xl leading-8">
-            تکالیف و تمرین‌های درسی در این بخش منتشر می‌شود؛ هر تمرین شامل
-            توضیح، شرایط تحویل، مهلت انجام و در صورت وجود نمونه کد است.
+            من دانش‌آموزم؛ اینجا جواب تکالیفی رو که استاد می‌ده منتشر می‌کنم.
+            صورت مسئله، راه‌حل خودم، کد پاسخ و پیش‌نمایش خروجی هر تمرین رو
+            می‌تونی ببینی.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 max-w-3xl">
@@ -61,7 +61,7 @@ export default async function ProgrammingPage() {
               <div className="text-2xl font-bold">
                 {toFarsiNumber(listItems.length)}
               </div>
-              <div className="text-xs text-blue-100 mt-1">تمرین منتشرشده</div>
+              <div className="text-xs text-blue-100 mt-1">پاسخ منتشرشده</div>
             </div>
             <div className="bg-white/10 rounded-2xl px-4 py-3 backdrop-blur">
               <div className="text-2xl font-bold">{toFarsiNumber(courses)}</div>
@@ -78,11 +78,9 @@ export default async function ProgrammingPage() {
             </div>
             <div className="bg-white/10 rounded-2xl px-4 py-3 backdrop-blur">
               <div className="text-2xl font-bold">
-                {toFarsiNumber(
-                  listItems.filter((item) => item.deadline).length,
-                )}
+                {toFarsiNumber(listItems.filter((item) => item.hasCode).length)}
               </div>
-              <div className="text-xs text-blue-100 mt-1">دارای مهلت</div>
+              <div className="text-xs text-blue-100 mt-1">دارای کد پاسخ</div>
             </div>
           </div>
         </div>
@@ -93,8 +91,8 @@ export default async function ProgrammingPage() {
 
         {source === "fallback" && (
           <p className="mt-10 text-xs text-gray-400 text-center">
-            نمایش نمونه‌های آموزشی. تمرین‌های ثبت‌شده در پایگاه داده پس از اتصال
-            به‌صورت خودکار در همین صفحه نمایش داده می‌شوند.
+            ارتباط با آرشیو موقتاً در دسترس نیست. بعداً دوباره سر بزن؛ پاسخ نمایشی
+            جای کار واقعی من قرار نمی‌گیره.
           </p>
         )}
       </main>

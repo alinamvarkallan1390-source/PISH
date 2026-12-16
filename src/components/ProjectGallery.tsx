@@ -30,7 +30,7 @@ export default function ProjectGallery({
           aria-label="دسته‌بندی پروژه‌ها"
         >
           {(featured
-            ? ["همه", "وب‌سایت", "تجربه تعاملی", "آموزشی"]
+            ? ["همه", ...new Set(projects.slice(0, 4).map((p) => p.category))]
             : ["همه", ...new Set(projects.map((p) => p.category))]
           ).map((c) => (
             <button

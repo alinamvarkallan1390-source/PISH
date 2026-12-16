@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import AnswerPreview from "../[slug]/AnswerPreview";
 import {
   DIFFICULTY_LABELS,
   LANGUAGES,
@@ -35,16 +36,6 @@ export default function ProgrammingAdminPage() {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState(emptyForm);
 
-  // یادآوری گذرواژه در همین نشست مرورگر
-  useEffect(() => {
-    const saved = sessionStorage.getItem("parstech-admin-pass");
-    if (saved) {
-      setPassword(saved);
-      void loadItems(saved);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const loadItems = useCallback(async (pass: string) => {
     setBusy(true);
     try {
@@ -58,6 +49,7 @@ export default function ProgrammingAdminPage() {
         sessionStorage.removeItem("parstech-admin-pass");
         return;
       }
+      if (!response.ok) throw new Error("Request failed");
       const data = await response.json();
       setItems(data.items ?? []);
       setDbReady(Boolean(data.dbConfigured));
@@ -73,6 +65,17 @@ export default function ProgrammingAdminPage() {
       setBusy(false);
     }
   }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const saved = sessionStorage.getItem("parstech-admin-pass");
+      if (saved) {
+        setPassword(saved);
+        void loadItems(saved);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadItems]);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -142,10 +145,10 @@ export default function ProgrammingAdminPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between flex-wrap gap-3">
           <div>
             <h1 className="text-xl font-extrabold text-gray-900">
-              مدیریت تمرین‌های برنامه‌نویسی
+              مدیریت تمرین‌ها و پاسخ‌های من
             </h1>
             <p className="text-xs text-gray-500 mt-1">
-              ثبت تکلیف جدید و حذف تمرین‌های قبلی
+              انتشار پاسخ تکالیف استاد، کد راه‌حل و پیش‌نمایش کارهای من
             </p>
           </div>
           <Link
@@ -160,9 +163,11 @@ export default function ProgrammingAdminPage() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {!authorized ? (
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 max-w-md">
-            <h2 className="font-bold text-gray-900 mb-3">ورود مدیر</h2>
+            <h2 className="font-bold text-gray-900 mb-3">
+              ورود به دفتر تمرین‌های من
+            </h2>
             <p className="text-xs text-gray-500 mb-4 leading-6">
-              برای ثبت یا حذف تمرین، گذرواژهٔ مدیریت را وارد کنید.
+              برای انتشار جواب تکالیف خودم، با گذرواژهٔ شخصی وارد می‌شوم.
             </p>
             <form
               onSubmit={(event) => {
@@ -217,7 +222,7 @@ export default function ProgrammingAdminPage() {
               onSubmit={submit}
               className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4"
             >
-              <h2 className="font-bold text-gray-900">ثبت تکلیف جدید</h2>
+              <h2 className="font-bold text-gray-900">ثبت پاسخ تکلیف</h2>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="text-sm text-gray-700">
@@ -287,7 +292,7 @@ export default function ProgrammingAdminPage() {
                   />
                 </label>
                 <label className="text-sm text-gray-700">
-                  لینک فایل یا منبع (اختیاری)
+                  لینک خروجی منتشرشده یا فایل پاسخ (اختیاری)
                   <input
                     value={form.link}
                     onChange={(event) =>
@@ -301,7 +306,7 @@ export default function ProgrammingAdminPage() {
               </div>
 
               <label className="text-sm text-gray-700 block">
-                توضیح تمرین *
+                صورت مسئلهٔ استاد *
                 <textarea
                   value={form.description}
                   onChange={(event) =>
@@ -309,13 +314,13 @@ export default function ProgrammingAdminPage() {
                   }
                   rows={4}
                   className={`${field} mt-1.5`}
-                  placeholder="صورت تمرین را بنویسید..."
+                  placeholder="صورت مسئله‌ای را که استاد داده اینجا بنویس..."
                   required
                 />
               </label>
 
               <label className="text-sm text-gray-700 block">
-                شرایط و نکات تحویل (اختیاری)
+                توضیح راه‌حل من (اختیاری)
                 <textarea
                   value={form.instructions}
                   onChange={(event) =>
@@ -323,12 +328,12 @@ export default function ProgrammingAdminPage() {
                   }
                   rows={3}
                   className={`${field} mt-1.5`}
-                  placeholder="مثلاً: تا تاریخ مشخص تحویل داده شود؛ زبان برنامه‌نویسی آزاد است."
+                  placeholder="توضیح بده چطور مسئله را حل کردی و نتیجه چه شد."
                 />
               </label>
 
               <label className="text-sm text-gray-700 block">
-                نمونه کد یا اسکلت تمرین (اختیاری)
+                کد پاسخ من (اختیاری)
                 <textarea
                   value={form.code}
                   onChange={(event) =>
@@ -337,9 +342,15 @@ export default function ProgrammingAdminPage() {
                   rows={5}
                   className={`${field} mt-1.5 font-mono text-xs`}
                   dir="ltr"
-                  placeholder="// کد شروع تمرین"
+                  placeholder="// کد پاسخ خودم به تمرین"
                 />
               </label>
+
+              <AnswerPreview
+                code={form.code}
+                language={form.language}
+                link={form.link}
+              />
 
               <button
                 type="submit"

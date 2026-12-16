@@ -6,9 +6,9 @@ for (const [path, expected] of [
   ["/projects/alamee", "داستان این تجربه"],
   ["/projects/alamee/preview", "بارگذاری پیش‌نمایش زنده"],
   ["/about", "علی نامور کلان"],
-  ["/skills", "Python"],
+  ["/skills", ".NET Framework"],
   ["/contact", "GITHUB"],
-  ["/programming", "تمرین‌های برنامه‌نویسی"],
+  ["/programming", "تمرین‌ها و پاسخ‌های من"],
   ["/programming/admin", "مدیریت"],
 ]) {
   const response = await fetch(new URL(path, base));
@@ -24,3 +24,21 @@ assert.equal(missing.status, 404);
 const hidden = await fetch(new URL("/projects/documents/preview", base));
 assert.equal(hidden.status, 404);
 console.log("PASS unknown and non-public project previews return 404");
+
+for (const path of [
+  "/projects/formom",
+  "/projects/ravan",
+  "/projects/fineteach",
+  "/projects/mzae",
+  "/projects/infinity",
+  "/projects/static-lab",
+]) {
+  assert.equal((await fetch(new URL(path, base))).status, 404, path);
+}
+for (const path of ["/", "/skills"]) {
+  const html = await (await fetch(new URL(path, base))).text();
+  assert.ok(!/Python|PYTHON/.test(html), "Python removed from abilities");
+  assert.ok(html.includes(".NET Framework"));
+  assert.ok(html.includes("کار با انواع دیتابیس"));
+}
+console.log("PASS curated gallery, removed pages and updated abilities");

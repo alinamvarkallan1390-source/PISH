@@ -56,7 +56,7 @@ export default function Home() {
           <OrbScene />
         </section>
         <div className="tech-ribbon" dir="ltr">
-          <span>PYTHON</span>
+          <span>.NET FRAMEWORK</span>
           <b>✳</b>
           <span>JAVASCRIPT</span>
           <b>✳</b>
@@ -125,10 +125,10 @@ export default function Home() {
           </div>
           <div className="skills-grid">
             {[
-              ["01", "Python", "برنامه‌نویسی و حل مسئله", Terminal],
+              ["01", ".NET Framework", "توسعهٔ نرم‌افزار با دات‌نت", Terminal],
               ["02", "HTML / CSS", "ساخت رابط‌های وب", Code2],
               ["03", "JavaScript", "تعامل و منطق وب", Braces],
-              ["04", "Git / GitHub", "مدیریت نسخه و پروژه", GitFork],
+              ["04", "Databases", "کار با انواع دیتابیس", GitFork],
             ].map(([n, title, desc, Icon]) => {
               const I = Icon as typeof Terminal;
               return (

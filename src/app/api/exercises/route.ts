@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeExerciseUrl } from "@/lib/exercise-preview";
 import { isAdminRequest } from "@/lib/admin-auth";
 import {
   createExercise,
@@ -60,6 +61,16 @@ export async function POST(request: Request) {
   if (description.length < 3) {
     return NextResponse.json(
       { error: "INVALID_DESCRIPTION", message: "توضیح تمرین را وارد کنید." },
+      { status: 400 },
+    );
+  }
+
+  if (body.link && !safeExerciseUrl(String(body.link))) {
+    return NextResponse.json(
+      {
+        error: "INVALID_LINK",
+        message: "لینک خروجی باید یک آدرس معتبر http یا https باشد.",
+      },
       { status: 400 },
     );
   }
