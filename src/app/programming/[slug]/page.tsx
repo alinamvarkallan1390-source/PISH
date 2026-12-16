@@ -21,13 +21,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const exercise = await getExerciseBySlug(slug);
-  if (!exercise) return { title: "تمرین پیدا نشد | پارس‌تک" };
+  if (!exercise) return { title: "تمرین پیدا نشد | علی نامور کلان" };
   const description = exercise.description.slice(0, 160);
   return {
-    title: `${exercise.title} | پارس‌تک`,
+    title: `${exercise.title} | علی نامور کلان`,
     description,
     openGraph: {
-      title: `${exercise.title} | پارس‌تک`,
+      title: `${exercise.title} | علی نامور کلان`,
       description,
       locale: "fa_IR",
       type: "article",
@@ -125,9 +125,7 @@ export default async function ExercisePage({
 
         {exercise.instructions && (
           <article className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-            <h2 className="font-bold text-gray-900 mb-3">
-              شرایط و نکات تحویل
-            </h2>
+            <h2 className="font-bold text-gray-900 mb-3">شرایط و نکات تحویل</h2>
             <p className="text-sm text-gray-700 leading-8 whitespace-pre-line">
               {exercise.instructions}
             </p>
@@ -137,7 +135,9 @@ export default async function ExercisePage({
         {exercise.code && (
           <article className="space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h2 className="font-bold text-gray-900">نمونه کد / اسکلت تمرین</h2>
+              <h2 className="font-bold text-gray-900">
+                نمونه کد / اسکلت تمرین
+              </h2>
               <span className="text-[11px] text-gray-400">
                 کد فقط نمایش داده می‌شود و روی سرور اجرا نمی‌شود.
               </span>
@@ -149,7 +149,9 @@ export default async function ExercisePage({
         {exercise.link && (
           <article className="bg-blue-50 border border-blue-100 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="font-bold text-blue-900 mb-1">فایل یا منبع تمرین</h2>
+              <h2 className="font-bold text-blue-900 mb-1">
+                فایل یا منبع تمرین
+              </h2>
               <p className="text-xs text-blue-700">
                 برای دریافت صورت تمرین یا فایل ضمیمه روی دکمهٔ روبه‌رو بزنید.
               </p>

@@ -9,11 +9,11 @@ import ExercisesExplorer from "./ExercisesExplorer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "تمرین‌های برنامه‌نویسی | پارس‌تک",
+  title: "تمرین‌های برنامه‌نویسی | علی نامور کلان",
   description:
     "تمرین‌ها و تکالیف درسی برنامه‌نویسی، همراه با توضیحات، مهلت تحویل و نمونه کد.",
   openGraph: {
-    title: "تمرین‌های برنامه‌نویسی | پارس‌تک",
+    title: "تمرین‌های برنامه‌نویسی | علی نامور کلان",
     description:
       "تکالیف و تمرین‌های درسی برنامه‌نویسی با توضیحات و مهلت تحویل.",
     locale: "fa_IR",
@@ -52,8 +52,8 @@ export default async function ProgrammingPage() {
             تمرین‌های برنامه‌نویسی
           </h1>
           <p className="text-blue-100 max-w-2xl leading-8">
-            تکالیف و تمرین‌های درسی در این بخش منتشر می‌شود؛ هر تمرین شامل توضیح،
-            شرایط تحویل، مهلت انجام و در صورت وجود نمونه کد است.
+            تکالیف و تمرین‌های درسی در این بخش منتشر می‌شود؛ هر تمرین شامل
+            توضیح، شرایط تحویل، مهلت انجام و در صورت وجود نمونه کد است.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 max-w-3xl">
@@ -64,9 +64,7 @@ export default async function ProgrammingPage() {
               <div className="text-xs text-blue-100 mt-1">تمرین منتشرشده</div>
             </div>
             <div className="bg-white/10 rounded-2xl px-4 py-3 backdrop-blur">
-              <div className="text-2xl font-bold">
-                {toFarsiNumber(courses)}
-              </div>
+              <div className="text-2xl font-bold">{toFarsiNumber(courses)}</div>
               <div className="text-xs text-blue-100 mt-1">درس / استاد</div>
             </div>
             <div className="bg-white/10 rounded-2xl px-4 py-3 backdrop-blur">

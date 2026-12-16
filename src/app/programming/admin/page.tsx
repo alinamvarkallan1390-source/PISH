@@ -371,7 +371,8 @@ export default function ProgrammingAdminPage() {
                           {item.title}
                         </div>
                         <div className="text-xs text-gray-500 mt-1">
-                          {item.language} · {DIFFICULTY_LABELS[item.difficulty]} ·{" "}
+                          {item.language} · {DIFFICULTY_LABELS[item.difficulty]}{" "}
+                          ·{" "}
                           {item.deadline
                             ? `مهلت ${formatJalali(item.deadline)}`
                             : "بدون مهلت"}
