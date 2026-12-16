@@ -116,7 +116,7 @@ export async function listExercises(options?: {
 
   try {
     const result = await runQuery<Row>(
-      `SELECT * FROM programming_exercises
+      `SELECT * FROM programming_assignments
        ${options?.includeUnpublished ? "" : "WHERE is_published = true"}
        ORDER BY COALESCE(deadline, created_at::date) DESC, created_at DESC`,
     );
@@ -135,7 +135,7 @@ export async function getExerciseBySlug(
 
   try {
     const result = await runQuery<Row>(
-      "SELECT * FROM programming_exercises WHERE slug = $1 LIMIT 1",
+      "SELECT * FROM programming_assignments WHERE slug = $1 LIMIT 1",
       [slug],
     );
     if (result.rows.length > 0) return mapRow(result.rows[0]);
@@ -171,7 +171,7 @@ export async function createExercise(
 
   let slug = toSlug(input.title);
   const existing = await runQuery<{ slug: string }>(
-    "SELECT slug FROM programming_exercises WHERE slug LIKE $1",
+    "SELECT slug FROM programming_assignments WHERE slug LIKE $1",
     [`${slug}%`],
   );
   if (existing.rows.length > 0) {
@@ -179,7 +179,7 @@ export async function createExercise(
   }
 
   const result = await runQuery<Row>(
-    `INSERT INTO programming_exercises
+    `INSERT INTO programming_assignments
       (slug, title, course, language, difficulty, description, instructions, deadline, code, link, is_published)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
      RETURNING *`,
@@ -204,7 +204,7 @@ export async function createExercise(
 export async function deleteExercise(id: string): Promise<boolean> {
   if (!dbConfigured()) throw new Error("NO_DATABASE");
   const result = await runQuery(
-    "DELETE FROM programming_exercises WHERE id = $1",
+    "DELETE FROM programming_assignments WHERE id = $1",
     [id],
   );
   return (result.rowCount ?? 0) > 0;
