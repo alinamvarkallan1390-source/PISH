@@ -108,7 +108,7 @@ export default function ExercisesExplorer({
           </select>
         </div>
         <div className="mt-3 text-xs text-gray-500">
-          {toFarsiNumber(filtered.length)} تمرین نمایش داده می‌شود
+          {toFarsiNumber(filtered.length)} پاسخ نمایش داده می‌شود
         </div>
       </div>
 
@@ -116,10 +116,10 @@ export default function ExercisesExplorer({
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm py-20 text-center">
           <div className="text-5xl mb-4">📭</div>
           <h2 className="text-lg font-bold text-gray-800 mb-2">
-            هنوز تمرینی ثبت نشده است
+            پاسخی برای نمایش پیدا نشد
           </h2>
           <p className="text-sm text-gray-500">
-            به‌زودی تکالیف جدید در این بخش قرار می‌گیرد.
+            پاسخ تکالیفی رو که استاد می‌ده، بعد از حل کردن اینجا منتشر می‌کنم. اگر جستجو کردی، فیلترها رو هم بررسی کن.
           </p>
         </div>
       ) : (
