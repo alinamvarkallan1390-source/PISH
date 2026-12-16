@@ -22,9 +22,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const exercise = await getExerciseBySlug(slug);
   if (!exercise) return { title: "تمرین پیدا نشد | پارس‌تک" };
+  const description = exercise.description.slice(0, 160);
   return {
     title: `${exercise.title} | پارس‌تک`,
-    description: exercise.description.slice(0, 160),
+    description,
+    openGraph: {
+      title: `${exercise.title} | پارس‌تک`,
+      description,
+      locale: "fa_IR",
+      type: "article",
+    },
   };
 }
 

@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   title: "تمرین‌های برنامه‌نویسی | پارس‌تک",
   description:
     "تمرین‌ها و تکالیف درسی برنامه‌نویسی، همراه با توضیحات، مهلت تحویل و نمونه کد.",
+  openGraph: {
+    title: "تمرین‌های برنامه‌نویسی | پارس‌تک",
+    description:
+      "تکالیف و تمرین‌های درسی برنامه‌نویسی با توضیحات و مهلت تحویل.",
+    locale: "fa_IR",
+    type: "website",
+  },
 };
 
 export default async function ProgrammingPage() {

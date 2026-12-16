@@ -96,6 +96,7 @@ export default function Footer() {
                 { href: "/tracking", label: "پیگیری سفارش" },
                 { href: "/warranty", label: "ثبت گارانتی" },
                 { href: "/programming", label: "تمرین‌های برنامه‌نویسی" },
+                { href: "/programming/admin", label: "مدیریت تمرین‌ها" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2">
