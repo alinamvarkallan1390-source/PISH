@@ -6,7 +6,7 @@ export default function Footer() {
         AN<span className="lime">.</span>
       </Link>
       <p>علی نامور کلان — با کنجکاوی، کد و کمی خلاقیت.</p>
-      <Link href="/programming/admin">مدیریت تمرین‌ها ↖</Link>
+      <Link href="/admin">پنل مدیریت ↖</Link>
       <span>© {new Date().getFullYear()} ALI NAMVAR KALAN</span>
     </footer>
   );
